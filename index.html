@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <link rel="icon" href="image.png" type="image/png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nguyễn Trung Du | Portfolio Kỹ thuật số</title>
+    <title>Nguyễn Trung Du | Hồ sơ cá nhân</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -358,8 +358,9 @@
             font-size: 1.25rem;
             margin-bottom: 30px;
             color: var(--text-muted);
-            font-weight: 500;
-            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            letter-spacing: 0.02em;
             position: relative;
             overflow: hidden;
             white-space: nowrap;
@@ -371,7 +372,7 @@
             content: ">";
             color: var(--accent-cyan);
             margin-right: 10px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Be Vietnam Pro', sans-serif;
             position: absolute;
             left: 0;
         }
@@ -2046,19 +2047,31 @@
                 font-size: 2.2rem;
             }
             
+            /* Combined and optimized hero text styling on mobile */
             .hero-content p {
-                font-size: 1.2rem;
+                font-size: 1.15rem;
+                white-space: normal;
+                border-right: none;
+                padding-left: 20px;
+                min-height: 4.2em; /* Prevent page content jumping during typing animation */
+            }
+            
+            .hero-content p::before {
+                left: 0;
             }
             
             .hero-buttons {
                 display: flex;
                 flex-direction: column;
-                gap: 15px;
+                gap: 10px;
             }
             
-            .hero-buttons .btn {
+            /* Properly target actual mobile buttons to stack nicely */
+            .hero-buttons .btn-cyber,
+            .hero-buttons .btn-outline {
                 width: 100%;
                 margin-right: 0;
+                text-align: center;
             }
             
             .btn-cyber, .btn-outline {
@@ -2077,16 +2090,17 @@
             .col-lg-6:first-child .cyber-box {
                 margin-bottom: 40px;
             }
-            
-            /* Fix for hero text on mobile */
-            .hero-content p {
-                white-space: normal;
-                border-right: none;
-                padding-left: 20px;
+
+            /* Prevent navbar brand overflow on mobile */
+            .logo-text {
+                font-size: 1.15rem;
             }
-            
-            .hero-content p::before {
-                left: 0;
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+            }
+            .logo-icon i {
+                font-size: 0.95rem;
             }
         }
 
@@ -2144,6 +2158,30 @@
                 font-size: 1.2rem;
             }
 
+            /* Compact achievements layouts on phone */
+            #achievements .achievement-card .cyber-box-inner {
+                padding: 18px;
+            }
+            #achievements .score-subjects {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+            #achievements .score-subjects span {
+                padding: 8px 6px;
+                font-size: 0.82rem;
+            }
+
+            /* Prevent brand overlap on small screens */
+            .logo-text {
+                font-size: 1.05rem;
+            }
+            .logo-icon {
+                width: 32px;
+                height: 32px;
+            }
+            .logo-icon i {
+                font-size: 0.85rem;
+            }
         }
         
         /* Extra small devices fixes */
@@ -2259,6 +2297,37 @@
         .timeline-content p {
             font-size: 0.98rem;
         }
+
+        /* Achievement showcase */
+        #achievements .achievement-layout { display:grid; grid-template-columns:minmax(310px,.82fr) minmax(0,1.35fr); gap:24px; align-items:stretch; }
+        #achievements .achievement-spotlight .cyber-box-inner { height:100%; min-height:570px; padding:38px 32px; display:flex; flex-direction:column; justify-content:center; text-align:center; background:radial-gradient(circle at 50% 34%,rgba(0,255,213,.12),transparent 34%),linear-gradient(145deg,rgba(18,18,42,.98),rgba(12,22,44,.98)); }
+        #achievements .achievement-label { align-self:center; padding:7px 13px; margin-bottom:28px; border:1px solid rgba(0,255,213,.45); color:var(--accent-cyan); background:rgba(0,255,213,.06); font:600 .78rem/1.2 'Orbitron',sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+        #achievements .achievement-score { width:min(250px,72vw); aspect-ratio:1; margin:0 auto 30px; padding:10px; display:grid; place-items:center; border-radius:50%; background:conic-gradient(var(--accent-red) 0 33%,var(--accent-cyan) 33% 66%,var(--accent-blue) 66% 100%); box-shadow:0 0 42px rgba(0,255,213,.2),0 0 70px rgba(227,27,84,.14); }
+        #achievements .achievement-score-inner { width:100%; height:100%; display:grid; place-content:center; border:1px solid rgba(255,255,255,.12); border-radius:50%; background:#0c0c1a; }
+        #achievements .achievement-score strong { display:block; color:#fff; font:800 clamp(2.8rem,5vw,4.3rem)/1 'Orbitron',sans-serif; text-shadow:0 0 20px rgba(0,255,213,.35); }
+        #achievements .achievement-score span { margin-top:8px; color:var(--text-muted); font:600 .8rem/1.3 'Orbitron',sans-serif; letter-spacing:.08em; }
+        #achievements .achievement-spotlight h3 { margin-bottom:12px; font-size:1.35rem; }
+        #achievements .achievement-spotlight p { color:var(--text-muted); margin-bottom:24px; }
+        #achievements .score-subjects { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+        #achievements .score-subjects span { padding:12px 6px; border:1px solid rgba(0,132,255,.3); color:var(--text-light); background:rgba(0,132,255,.07); font-family:'JetBrains Mono',monospace; font-size:.84rem; }
+        #achievements .achievement-board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+        #achievements .achievement-card { min-height:208px; }
+        #achievements .achievement-card.major { grid-column:1/-1; min-height:260px; }
+        #achievements .achievement-card .cyber-box-inner { height:100%; padding:28px; }
+        #achievements .achievement-card-content { height:100%; display:grid; grid-template-columns:auto 1fr; gap:20px; align-content:center; }
+        #achievements .achievement-rank { width:62px; height:62px; display:grid; place-items:center; border:1px solid rgba(0,255,213,.45); color:var(--accent-cyan); background:rgba(0,255,213,.08); font-size:1.55rem; box-shadow:0 0 22px rgba(0,255,213,.12); }
+        #achievements .achievement-card:nth-child(2) .achievement-rank { color:var(--accent-red); border-color:rgba(227,27,84,.48); background:rgba(227,27,84,.08); }
+        #achievements .achievement-kicker { display:block; margin-bottom:8px; color:var(--accent-cyan); font:700 .74rem/1.2 'Orbitron',sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+        #achievements .achievement-card h3 { margin-bottom:10px; font-size:1.05rem; line-height:1.4; }
+        #achievements .achievement-card.major h3 { font-size:1.35rem; }
+        #achievements .achievement-card p { margin:0; color:var(--text-muted); line-height:1.65; }
+        #achievements .achievement-footer { grid-column:1/-1; display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; padding:20px 22px; border:1px solid rgba(0,132,255,.28); background:linear-gradient(90deg,rgba(0,132,255,.08),rgba(0,255,213,.04)); }
+        #achievements .achievement-footer i { color:var(--accent-blue); font-size:1.7rem; }
+        #achievements .achievement-footer strong { display:block; color:#fff; font-family:'Orbitron',sans-serif; }
+        #achievements .achievement-footer span { color:var(--text-muted); }
+        #achievements .achievement-footer code { color:var(--accent-cyan); font-family:'JetBrains Mono',monospace; }
+        @media(max-width:991px){#achievements .achievement-layout{grid-template-columns:1fr}#achievements .achievement-spotlight .cyber-box-inner{min-height:auto}}
+        @media(max-width:575px){#achievements .achievement-board{grid-template-columns:1fr}#achievements .achievement-card.major,#achievements .achievement-footer{grid-column:auto}#achievements .achievement-card-content,#achievements .achievement-footer{grid-template-columns:1fr}#achievements .achievement-footer code{display:none}}
     </style>
 </head>
 <body>
@@ -2288,18 +2357,10 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#home"><i class="fas fa-house-chimney"></i>Trang chủ</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about"><i class="fas fa-user-astronaut"></i>Giới thiệu</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#projects"><i class="fas fa-layer-group"></i>Dự án</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#summary"><i class="fas fa-chart-simple"></i>Tổng kết</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="#home"><i class="fas fa-house-chimney"></i>Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#achievements"><i class="fas fa-trophy"></i>Thành tích</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience"><i class="fas fa-briefcase"></i>Kinh nghiệm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#teaching"><i class="fas fa-chalkboard-user"></i>Giảng dạy</a></li>
                 </ul>
             </div>
         </div>
@@ -2323,13 +2384,11 @@
                         </h1>
                         <p id="typing-text"></p>
                         <div class="hero-buttons d-flex gap-3">
-                            <a href="#projects" class="btn-cyber">Xem dự án <i class="fas fa-layer-group"></i></a>
-                            <a href="#about" class="btn-outline">Giới thiệu <i class="fas fa-id-card-clip"></i></a>
+                            <a href="#achievements" class="btn-cyber">Xem thành tích <i class="fas fa-trophy"></i></a>
+                            <a href="#teaching" class="btn-outline">Phong cách giảng dạy <i class="fas fa-chalkboard-user"></i></a>
                         </div>
                         <div class="footer-social hero-social-icons">
-                            <a href="https://github.com/ntdu2812007" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://discord.com/invite/lephianhdev"><i class="fab fa-discord"></i></a>
-                            <a href="https://t.me/lephianh386ht" target="_blank"><i class="fab fa-telegram"></i></a>
+                            <a href="https://www.facebook.com/nguyen.trung.566021" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2357,97 +2416,60 @@
         <div class="terminal-line"></div>
     </div>
 
-    <!-- About Section -->
-    <section id="about" class="about section">
+    <!-- Achievements Section -->
+    <section id="achievements" class="skills section">
         <div class="container">
             <div class="section-title" data-aos="fade-up">
-                <h2><i class="fas fa-user-astronaut"></i>Giới thiệu</h2>
-                <p>Tìm hiểu thêm về tôi, nền tảng học tập, định hướng phát triển và mục tiêu khi xây dựng Portfolio này.</p>
+                <h2><i class="fas fa-trophy"></i>Thành tích cá nhân</h2>
+                <p>Những dấu mốc học tập và thi đua thể hiện nền tảng kiến thức, tư duy thuật toán và sự nghiêm túc trong quá trình học tập.</p>
             </div>
+            <div class="achievement-layout">
+                <article class="cyber-box achievement-spotlight" data-aos="fade-up" data-aos-delay="100">
+                    <div class="cyber-box-inner">
+                        <div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div>
+                        <span class="achievement-label">Dấu mốc nổi bật</span>
+                        <div class="achievement-score"><div class="achievement-score-inner"><strong>27,75</strong><span>KHỐI A00 · 2025</span></div></div>
+                        <h3>Kết quả thi tốt nghiệp THPT</h3>
+                        <p>Nền tảng học thuật vững ở nhóm môn tự nhiên, phù hợp với định hướng Công nghệ thông tin.</p>
+                        <div class="score-subjects"><span>Toán 9,5</span><span>Lý 9,25</span><span>Hóa 9,0</span></div>
+                    </div>
+                </article>
+                <div class="achievement-board">
+                    <article class="cyber-box achievement-card major" data-aos="fade-up" data-aos-delay="180"><div class="cyber-box-inner"><div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div><div class="achievement-card-content"><div class="achievement-rank"><i class="fas fa-trophy"></i></div><div><span class="achievement-kicker">Thành tích Tin học</span><h3>Giải nhất học sinh giỏi cấp tỉnh môn Tin học</h3><p>Dấu mốc nổi bật về tư duy thuật toán, lập trình và khả năng giải quyết vấn đề trong môi trường thi học sinh giỏi.</p></div></div></div></article>
+                    <article class="cyber-box achievement-card" data-aos="fade-up" data-aos-delay="260"><div class="cyber-box-inner"><div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div><div class="achievement-card-content"><div class="achievement-rank"><i class="fas fa-medal"></i></div><div><span class="achievement-kicker">Công nghệ</span><h3>Giải nhì Hluv Tech Talent</h3><p>Cuộc thi công nghệ và tài năng trẻ do Đại học Hoa Lư tổ chức.</p></div></div></div></article>
+                    <article class="cyber-box achievement-card" data-aos="fade-up" data-aos-delay="340"><div class="cyber-box-inner"><div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div><div class="achievement-card-content"><div class="achievement-rank"><i class="fas fa-certificate"></i></div><div><span class="achievement-kicker">Ghi nhận</span><h3>Bằng khen Sở GD&amp;ĐT</h3><p>Được Sở Giáo dục và Đào tạo tỉnh Ninh Bình ghi nhận thành tích học tập.</p></div></div></div></article>
+                    <article class="cyber-box achievement-card" data-aos="fade-up" data-aos-delay="420"><div class="cyber-box-inner"><div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div><div class="achievement-card-content"><div class="achievement-rank"><i class="fas fa-star"></i></div><div><span class="achievement-kicker">Học tập</span><h3>3 năm học sinh xuất sắc</h3><p>Liên tiếp duy trì danh hiệu học sinh xuất sắc trong ba năm THPT.</p></div></div></div></article>
+                    <div class="achievement-footer" data-aos="fade-up" data-aos-delay="500"><i class="fas fa-building-columns"></i><div><strong>Sinh viên UET - VNU</strong><span>Ngành Công nghệ thông tin · Trường Đại học Công nghệ, ĐHQGHN</span></div><code>STATUS: LEARNING</code></div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <div class="terminal-divider"><div class="terminal-line"></div></div>
+
+    <!-- Experience Section -->
+    <section id="experience" class="about section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2><i class="fas fa-briefcase"></i>Kinh nghiệm làm việc</h2>
+                <p>Kinh nghiệm giảng dạy được xây dựng từ việc đánh giá năng lực, đặt mục tiêu rõ ràng và theo sát tiến bộ của từng học sinh.</p>
+            </div>
             <div class="row">
-                <div class="col-lg-12">
-                    <div class="cyber-box" data-aos="fade-up">
-                        <div class="cyber-box-inner about-content">
-                            <div class="cyber-box-corners">
-                                <div class="cyber-corner corner-tl"></div>
-                                <div class="cyber-corner corner-tr"></div>
-                                <div class="cyber-corner corner-bl"></div>
-                                <div class="cyber-corner corner-br"></div>
-                            </div>
-                            <div class="row about-row">
-                                <div class="col-12 col-md-6 mb-4">
-                                    <div class="about-block">
-                                        <div class="about-block-header">
-                                            <i class="fas fa-address-card about-icon"></i>
-                                            <h3>Thông tin cá nhân</h3>
-                                        </div>
-                                        <div class="about-block-content">
-                                            <div class="info-list">
-                                                <div class="info-item">
-                                                    <div class="info-item-label">
-                                                        <i class="fas fa-signature"></i>
-                                                        <span>Họ tên</span>
-                                                    </div>
-                                                    <div class="info-item-value">Nguyễn Trung Du</div>
-                                                </div>
-                                                <div class="info-item">
-                                                    <div class="info-item-label">
-                                                        <i class="fas fa-calendar-day"></i>
-                                                        <span>Ngày sinh</span>
-                                                    </div>
-                                                    <div class="info-item-value">28/01/2007</div>
-                                                </div>
-                                                <div class="info-item">
-                                                    <div class="info-item-label">
-                                                        <i class="fas fa-fingerprint"></i>
-                                                        <span>Mã sinh viên</span>
-                                                    </div>
-                                                    <div class="info-item-value">25020062</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="col-12 col-md-6 mb-4">
-                                    <div class="about-block">
-                                        <div class="about-block-header">
-                                            <i class="fas fa-graduation-cap about-icon"></i>
-                                            <h3>Thông tin học tập</h3>
-                                        </div>
-                                        <div class="about-block-content">
-                                            <div class="info-list">
-                                                <div class="info-item">
-                                                    <div class="info-item-label">
-                                                        <i class="fas fa-building-columns"></i>
-                                                        <span>Trường</span>
-                                                    </div>
-                                                    <div class="info-item-value">Đại học Công nghệ</div>
-                                                </div>
-                                                <div class="info-item">
-                                                    <div class="info-item-label">
-                                                        <i class="fas fa-people-group"></i>
-                                                        <span>Lớp</span>
-                                                    </div>
-                                                    <div class="info-item-value">IT1-K70</div>
-                                                </div>
-                                                <div class="info-item">
-                                                    <div class="info-item-label">
-                                                        <i class="fas fa-code"></i>
-                                                        <span>Ngành</span>
-                                                    </div>
-                                                    <div class="info-item-value">Công nghệ thông tin</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="text-center mt-4">
-                                <a href="#" class="btn-cyber">Tải CV</a>
-                            </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="cyber-box h-100" data-aos="fade-up" data-aos-delay="100">
+                        <div class="cyber-box-inner about-content h-100">
+                            <div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div>
+                            <div class="about-block-header"><i class="fas fa-square-root-variable about-icon"></i><h3>Ôn học sinh giỏi Toán lớp 6</h3></div>
+                            <p>Tham gia ôn luyện học sinh giỏi Toán lớp 6. Học viên đạt giải nhất, cho thấy hiệu quả trong việc bồi dưỡng tư duy và kỹ năng giải bài.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="cyber-box h-100" data-aos="fade-up" data-aos-delay="200">
+                        <div class="cyber-box-inner about-content h-100">
+                            <div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div>
+                            <div class="about-block-header"><i class="fas fa-chart-line about-icon"></i><h3>Ôn thi tốt nghiệp THPT môn Toán</h3></div>
+                            <p>Giúp một học sinh nâng điểm từ 6 lên 8 bằng cách hệ thống hóa kiến thức, luyện đề và sửa lỗi theo từng chuyên đề.</p>
                         </div>
                     </div>
                 </div>
@@ -2455,259 +2477,47 @@
         </div>
     </section>
 
-    <!-- Terminal Section Divider -->
-    <div class="terminal-divider">
-        <div class="terminal-line"></div>
-    </div>
+    <div class="terminal-divider"><div class="terminal-line"></div></div>
 
-    <!-- Projects Section -->
-    <section id="projects" class="skills section">
+    <!-- Teaching Section -->
+    <section id="teaching" class="skills section">
         <div class="container">
             <div class="section-title" data-aos="fade-up">
-                <h2><i class="fas fa-layer-group"></i>Dự án</h2>
-                <p>Các bài tập thành phần được hệ thống hóa theo yêu cầu Portfolio kỹ thuật số.</p>
+                <h2><i class="fas fa-chalkboard-user"></i>Phong cách giảng dạy</h2>
+                <p>Tập trung giúp học sinh hiểu bản chất, hình thành tư duy và tự tin xử lý những dạng bài mới.</p>
             </div>
-
             <div class="skills-container">
-                <div class="cyber-box" data-aos="fade-up" data-aos-delay="100" role="link" tabindex="0" onclick="window.location.href='project-detail.html?id=bai-1'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='project-detail.html?id=bai-1';}">
+                <div class="cyber-box" data-aos="fade-up" data-aos-delay="100">
                     <div class="cyber-box-inner skill-item">
-                        <div class="cyber-box-corners">
-                            <div class="cyber-corner corner-tl"></div>
-                            <div class="cyber-corner corner-tr"></div>
-                            <div class="cyber-corner corner-bl"></div>
-                            <div class="cyber-corner corner-br"></div>
-                        </div>
-                        <div class="skill-icon">
-                            <i class="fas fa-folder-open"></i>
-                        </div>
-                        <div class="skill-title">Bài 1: Tệp và thư mục</div>
-                        <div class="skill-percentage">
-                            <div>Cấu trúc thư mục tối ưu, quy tắc đặt tên tệp và ảnh chụp minh họa.</div>
-                            <span>01</span>
-                        </div>
-                        <div class="skill-level">
-                            <div class="skill-level-bar" data-width="100%"></div>
-                        </div>
-                        <div class="project-open">Xem chi tiết <i class="fas fa-arrow-right"></i></div>
+                        <div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div>
+                        <div class="skill-icon"><i class="fas fa-route"></i></div>
+                        <div class="skill-title">Cá nhân hóa lộ trình</div>
+                        <div class="skill-percentage"><div>Đánh giá năng lực ban đầu để chọn mức bài tập, tốc độ học và cách ôn phù hợp , giúp lấy lại gốc và củng cố kiến thức .</div><span>01</span></div>
                     </div>
                 </div>
-                
-                <div class="cyber-box" data-aos="fade-up" data-aos-delay="200" role="link" tabindex="0" onclick="window.location.href='project-detail.html?id=bai-2'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='project-detail.html?id=bai-2';}">
+                <div class="cyber-box" data-aos="fade-up" data-aos-delay="200">
                     <div class="cyber-box-inner skill-item">
-                        <div class="cyber-box-corners">
-                            <div class="cyber-corner corner-tl"></div>
-                            <div class="cyber-corner corner-tr"></div>
-                            <div class="cyber-corner corner-bl"></div>
-                            <div class="cyber-corner corner-br"></div>
-                        </div>
-                        <div class="skill-icon">
-                            <i class="fas fa-magnifying-glass"></i>
-                        </div>
-                        <div class="skill-title">Bài 2: Khai thác thông tin</div>
-                        <div class="skill-percentage">
-                            <div>Tìm kiếm học thuật bằng toán tử nâng cao và bảng đánh giá nguồn tin.</div>
-                            <span>02</span>
-                        </div>
-                        <div class="skill-level">
-                            <div class="skill-level-bar" data-width="100%"></div>
-                        </div>
-                        <div class="project-open">Xem chi tiết <i class="fas fa-arrow-right"></i></div>
+                        <div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div>
+                        <div class="skill-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="skill-title">Giải thích bằng bản chất</div>
+                        <div class="skill-percentage"><div>Mỗi công thức và cách làm đều gắn với lý do, ví dụ cụ thể; tránh học máy móc .</div><span>02</span></div>
                     </div>
                 </div>
-                
-                <div class="cyber-box" data-aos="fade-up" data-aos-delay="300" role="link" tabindex="0" onclick="window.location.href='project-detail.html?id=bai-3'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='project-detail.html?id=bai-3';}">
+                <div class="cyber-box" data-aos="fade-up" data-aos-delay="300">
                     <div class="cyber-box-inner skill-item">
-                        <div class="cyber-box-corners">
-                            <div class="cyber-corner corner-tl"></div>
-                            <div class="cyber-corner corner-tr"></div>
-                            <div class="cyber-corner corner-bl"></div>
-                            <div class="cyber-corner corner-br"></div>
-                        </div>
-                        <div class="skill-icon">
-                            <i class="fas fa-message"></i>
-                        </div>
-                        <div class="skill-title">Bài 3: Prompt hiệu quả</div>
-                        <div class="skill-percentage">
-                            <div>So sánh prompt ban đầu, prompt cải tiến và kết quả đầu ra từ AI.</div>
-                            <span>03</span>
-                        </div>
-                        <div class="skill-level">
-                            <div class="skill-level-bar" data-width="100%"></div>
-                        </div>
-                        <div class="project-open">Xem chi tiết <i class="fas fa-arrow-right"></i></div>
+                        <div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div>
+                        <div class="skill-icon"><i class="fas fa-list-check"></i></div>
+                        <div class="skill-title">Luyện đề có phân tích</div>
+                        <div class="skill-percentage"><div>Sau mỗi bài luyện, học sinh biết mình sai ở đâu và cần cải thiện điều gì.</div><span>03</span></div>
                     </div>
                 </div>
-                
-                <div class="cyber-box" data-aos="fade-up" data-aos-delay="400" role="link" tabindex="0" onclick="window.location.href='project-detail.html?id=bai-4'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='project-detail.html?id=bai-4';}">
+                <div class="cyber-box" data-aos="fade-up" data-aos-delay="400">
                     <div class="cyber-box-inner skill-item">
-                        <div class="cyber-box-corners">
-                            <div class="cyber-corner corner-tl"></div>
-                            <div class="cyber-corner corner-tr"></div>
-                            <div class="cyber-corner corner-bl"></div>
-                            <div class="cyber-corner corner-br"></div>
-                        </div>
-                        <div class="skill-icon">
-                            <i class="fas fa-diagram-project"></i>
-                        </div>
-                        <div class="skill-title">Bài 4: Hợp tác trực tuyến</div>
-                        <div class="skill-percentage">
-                            <div>Minh chứng công cụ quản lý dự án nhóm và cách phối hợp trên môi trường số.</div>
-                            <span>04</span>
-                        </div>
-                        <div class="skill-level">
-                            <div class="skill-level-bar" data-width="100%"></div>
-                        </div>
-                        <div class="project-open">Xem chi tiết <i class="fas fa-arrow-right"></i></div>
+                        <div class="cyber-box-corners"><div class="cyber-corner corner-tl"></div><div class="cyber-corner corner-tr"></div><div class="cyber-corner corner-bl"></div><div class="cyber-corner corner-br"></div></div>
+                        <div class="skill-icon"><i class="fas fa-handshake-angle"></i></div>
+                        <div class="skill-title">Theo sát tiến bộ</div>
+                        <div class="skill-percentage"><div>Luôn lắng nghe, hỗ trợ và điều chỉnh phương pháp theo sự tiến bộ của học sinh.</div><span>04</span></div>
                     </div>
-                </div>
-                
-                <div class="cyber-box" data-aos="fade-up" data-aos-delay="500" role="link" tabindex="0" onclick="window.location.href='project-detail.html?id=bai-5'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='project-detail.html?id=bai-5';}">
-                    <div class="cyber-box-inner skill-item">
-                        <div class="cyber-box-corners">
-                            <div class="cyber-corner corner-tl"></div>
-                            <div class="cyber-corner corner-tr"></div>
-                            <div class="cyber-corner corner-bl"></div>
-                            <div class="cyber-corner corner-br"></div>
-                        </div>
-                        <div class="skill-icon">
-                            <i class="fas fa-pen-nib"></i>
-                        </div>
-                        <div class="skill-title">Bài 5: Sáng tạo nội dung số</div>
-                        <div class="skill-percentage">
-                            <div>Sản phẩm hình ảnh, video hoặc bài viết được hỗ trợ bởi công cụ AI tạo sinh.</div>
-                            <span>05</span>
-                        </div>
-                        <div class="skill-level">
-                            <div class="skill-level-bar" data-width="100%"></div>
-                        </div>
-                        <div class="project-open">Xem chi tiết <i class="fas fa-arrow-right"></i></div>
-                    </div>
-                </div>
-                
-                <div class="cyber-box" data-aos="fade-up" data-aos-delay="600" role="link" tabindex="0" onclick="window.location.href='project-detail.html?id=bai-6'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='project-detail.html?id=bai-6';}">
-                    <div class="cyber-box-inner skill-item">
-                        <div class="cyber-box-corners">
-                            <div class="cyber-corner corner-tl"></div>
-                            <div class="cyber-corner corner-tr"></div>
-                            <div class="cyber-corner corner-bl"></div>
-                            <div class="cyber-corner corner-br"></div>
-                        </div>
-                        <div class="skill-icon">
-                            <i class="fas fa-user-shield"></i>
-                        </div>
-                        <div class="skill-title">Bài 6: Liêm chính học thuật</div>
-                        <div class="skill-percentage">
-                            <div>Bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm trong học tập và nghiên cứu.</div>
-                            <span>06</span>
-                        </div>
-                        <div class="skill-level">
-                            <div class="skill-level-bar" data-width="100%"></div>
-                        </div>
-                        <div class="project-open">Xem chi tiết <i class="fas fa-arrow-right"></i></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Terminal Section Divider -->
-    <div class="terminal-divider">
-        <div class="terminal-line"></div>
-    </div>
-
-    <!-- Summary Section -->
-    <section id="summary" class="resume section summary-section">
-        <div class="container">
-            <div class="section-title" data-aos="fade-up">
-                <h2><i class="fas fa-chart-simple"></i>Tổng kết</h2>
-                <p>Nhìn lại hành trình học tập, năng lực đã phát triển và định hướng áp dụng kỹ năng số trong tương lai.</p>
-            </div>
-
-            <div class="summary-dashboard" data-aos="fade-up" data-aos-delay="100">
-                <div class="summary-panel summary-intro" tabindex="0">
-                    <span class="summary-badge">Nhìn lại hành trình học tập</span>
-                    <h3>Tổng kết & đánh giá bản thân</h3>
-                    <p>Sau khi hoàn thành các bài thực hành, tôi không chỉ có thêm sản phẩm minh chứng mà còn hình thành được cách học có hệ thống hơn: biết tổ chức dữ liệu, tìm kiếm thông tin, dùng AI có kiểm soát, hợp tác trực tuyến và trình bày kết quả bằng một portfolio hoàn chỉnh.</p>
-                    <div class="summary-stats">
-                        <div><strong>06</strong><span>Bài thực hành</span></div>
-                        <div><strong>06</strong><span>Báo cáo DOCX/PDF</span></div>
-                        <div><strong>46+</strong><span>Ảnh minh chứng</span></div>
-                    </div>
-                </div>
-
-                <div class="summary-panel summary-skills" tabindex="0">
-                    <div class="summary-panel-title">
-                        <i class="fas fa-gauge-high"></i>
-                        <h3>Sự phát triển năng lực số</h3>
-                    </div>
-                    <div class="summary-skill">
-                        <div><span>Sử dụng AI hỗ trợ học tập</span><strong>90%</strong></div>
-                        <div class="summary-bar"><span style="width: 90%;"></span></div>
-                        <p>Biết viết prompt rõ ràng, kiểm chứng kết quả và dùng AI như trợ lý học tập thay vì công cụ làm thay.</p>
-                    </div>
-                    <div class="summary-skill">
-                        <div><span>Khai thác thông tin học thuật</span><strong>85%</strong></div>
-                        <div class="summary-bar"><span style="width: 85%;"></span></div>
-                        <p>Biết tìm kiếm nguồn tin đáng tin cậy, đánh giá tài liệu và trình bày danh mục tham khảo có chọn lọc.</p>
-                    </div>
-                    <div class="summary-skill">
-                        <div><span>Hợp tác và trình bày sản phẩm số</span><strong>82%</strong></div>
-                        <div class="summary-bar"><span style="width: 82%;"></span></div>
-                        <p>Có khả năng tổ chức minh chứng, báo cáo và giao diện web để người xem theo dõi được quá trình học tập.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="summary-timeline" data-aos="fade-up" data-aos-delay="150">
-                <div class="summary-heading">
-                    <h3>Nhật ký hành trình số</h3>
-                    <p>Mỗi bài thực hành là một bước nhỏ giúp tôi hoàn thiện dần kỹ năng học tập trong môi trường số.</p>
-                </div>
-                <div class="summary-steps">
-                    <div class="summary-step" tabindex="0"><span>01</span><i class="fas fa-folder-open"></i><h4>Tệp và thư mục</h4><p>Rèn cách tổ chức dữ liệu, đặt tên file và lưu trữ minh chứng khoa học.</p></div>
-                    <div class="summary-step" tabindex="0"><span>02</span><i class="fas fa-magnifying-glass"></i><h4>Khai thác thông tin</h4><p>Biết tìm kiếm, chọn lọc, đánh giá nguồn tin và tổng hợp tài liệu học thuật.</p></div>
-                    <div class="summary-step" tabindex="0"><span>03</span><i class="fas fa-message"></i><h4>Prompt hiệu quả</h4><p>Hiểu cách giao tiếp với AI bằng yêu cầu có vai trò, bối cảnh và tiêu chí đầu ra.</p></div>
-                    <div class="summary-step" tabindex="0"><span>04</span><i class="fas fa-diagram-project"></i><h4>Hợp tác trực tuyến</h4><p>Thực hành phân công, theo dõi tiến độ và lưu trữ tài liệu nhóm trên nền tảng số.</p></div>
-                    <div class="summary-step" tabindex="0"><span>05</span><i class="fas fa-pen-nib"></i><h4>Nội dung số</h4><p>Kết hợp AI với chỉnh sửa cá nhân để tạo sản phẩm truyền thông có mục tiêu rõ ràng.</p></div>
-                    <div class="summary-step" tabindex="0"><span>06</span><i class="fas fa-user-shield"></i><h4>Liêm chính học thuật</h4><p>Xây dựng nguyên tắc sử dụng AI minh bạch, có kiểm chứng và có trách nhiệm.</p></div>
-                </div>
-            </div>
-
-            <div class="summary-reflection" data-aos="fade-up" data-aos-delay="200">
-                <div class="summary-card" tabindex="0">
-                    <div class="summary-card-index">1</div>
-                    <h3>Sự trưởng thành về kiến thức và kỹ năng số</h3>
-                    <p>Trước khi thực hiện portfolio, các bài tập còn rời rạc và khó theo dõi. Sau quá trình hệ thống hóa, tôi hiểu rõ hơn cách biến kết quả học tập thành sản phẩm có cấu trúc: có mục tiêu, quy trình, minh chứng và kết luận.</p>
-                </div>
-                <div class="summary-card" tabindex="0">
-                    <div class="summary-card-index">2</div>
-                    <h3>Thách thức và cách vượt qua</h3>
-                    <p>Khó khăn lớn nhất là vừa phải hoàn thiện nội dung học thuật, vừa phải trình bày chúng thành giao diện web dễ xem. Tôi khắc phục bằng cách chia nhỏ từng bài, kiểm tra lại ảnh và báo cáo DOCX/PDF, đồng thời thống nhất phong cách thiết kế cho toàn trang.</p>
-                </div>
-                <div class="summary-card wide" tabindex="0">
-                    <div class="summary-card-index">3</div>
-                    <h3>Cộng tác với AI và liêm chính học thuật</h3>
-                    <p>AI giúp tôi tăng tốc khi lên ý tưởng, kiểm tra lỗi và cải thiện cách diễn đạt. Tuy nhiên, AI chỉ nên đóng vai trò hỗ trợ. Nội dung cuối cùng vẫn cần được đọc lại, chỉnh sửa, kiểm chứng và chịu trách nhiệm bởi người học.</p>
-                    <div class="summary-principle"><i class="fas fa-scale-balanced"></i><span>AI là trợ lý phản biện, người học vẫn là người quyết định và chịu trách nhiệm cuối cùng.</span></div>
-                </div>
-                <div class="summary-card wide" tabindex="0">
-                    <div class="summary-card-index">4</div>
-                    <h3>Định hướng áp dụng trong tương lai</h3>
-                    <div class="summary-future">
-                        <div><h4>Web & UI/UX</h4><p>Tiếp tục rèn kỹ năng xây dựng giao diện rõ ràng, có tính phản hồi và dễ sử dụng.</p></div>
-                        <div><h4>AI trong học tập</h4><p>Sử dụng AI để gợi ý, phân tích và kiểm tra, nhưng luôn giữ tư duy phản biện.</p></div>
-                        <div><h4>Bảo mật & dữ liệu</h4><p>Chú ý bảo vệ thông tin cá nhân, trích dẫn nguồn và lưu trữ dữ liệu có trách nhiệm.</p></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="page-end-block" data-aos="fade-up" data-aos-delay="250">
-                <div class="summary-cta" tabindex="0">
-                    <div>
-                        <h3>Muốn xem lại các bài thực hành?</h3>
-                        <p>Quay lại danh sách dự án để mở từng báo cáo DOCX/PDF và ảnh minh chứng chi tiết.</p>
-                    </div>
-                    <a href="#projects" class="btn-cyber">Xem dự án <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -2723,13 +2533,9 @@
                         <div class="footer-logo">
                             <div class="logo-icon"><i class="fas fa-terminal"></i></div> Nguyễn Trung Du
                         </div>
-                        <p class="footer-desc">
-                            Chào mừng bạn đến với Portfolio kỹ thuật số của tôi. Đây là nơi lưu trữ các dự án học tập, sản phẩm thực hành và báo cáo công nghệ số & AI.
-                        </p>
+                        <p class="footer-desc">Sinh viên ngành Công nghệ thông tin tại Trường Đại học Công nghệ - Đại học Quốc gia Hà Nội, có nền tảng Toán và Tin học cùng kinh nghiệm hỗ trợ học sinh học tập.</p>
                         <div class="footer-social">
-                            <a href="https://github.com/ntdu2812007" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                            <a href="https://discord.com/invite/lephianhdev" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
-                            <a href="https://t.me/lephianh386ht" target="_blank" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                            <a href="https://www.facebook.com/nguyen.trung.566021" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         </div>
                     </div>
                 </div>
@@ -2740,9 +2546,9 @@
                         <h4>Liên kết nhanh</h4>
                         <ul class="footer-links">
                             <li><a href="#home"><i class="fas fa-house-chimney"></i> Trang chủ</a></li>
-                            <li><a href="#about"><i class="fas fa-user-astronaut"></i> Giới thiệu</a></li>
-                            <li><a href="#projects"><i class="fas fa-layer-group"></i> Dự án</a></li>
-                            <li><a href="#summary"><i class="fas fa-chart-simple"></i> Tổng kết</a></li>
+                            <li><a href="#achievements"><i class="fas fa-trophy"></i> Thành tích</a></li>
+                            <li><a href="#experience"><i class="fas fa-briefcase"></i> Kinh nghiệm</a></li>
+                            <li><a href="#teaching"><i class="fas fa-chalkboard-user"></i> Giảng dạy</a></li>
                         </ul>
                     </div>
                 </div>
@@ -2750,12 +2556,11 @@
                 <!-- Column 3: Academic & Student Info -->
                 <div class="col-lg-4 col-md-6">
                     <div class="footer-info-col">
-                        <h4>Thông tin sinh viên</h4>
+                        <h4>Thông tin cá nhân</h4>
                         <ul class="footer-info-details">
-                            <li><i class="fas fa-fingerprint"></i> <span>Mã sinh viên:</span> 25020062</li>
+                            <li><i class="fas fa-fingerprint"></i> <span>Họ và tên :</span> Nguyễn Trung Du</li>
                             <li><i class="fas fa-code"></i> <span>Chuyên ngành:</span> Công nghệ thông tin</li>
                             <li><i class="fas fa-building-columns"></i> <span>Trường:</span> Đại học Công Nghệ, ĐHQGHN</li>
-                            <li><i class="fas fa-people-group"></i> <span>Lớp:</span> IT1-K70</li>
                         </ul>
                     </div>
                 </div>
@@ -2763,12 +2568,10 @@
 
             <!-- Bottom Copyright row -->
             <div class="footer-bottom">
-                <p class="copyright">&copy; 2026 Nguyễn Trung Du. Nhập môn công nghệ số và trí tuệ nhân tạo - Học kì II năm học 2025-2026.</p>
+                <p class="copyright">&copy; 2026 Nguyễn Trung Du. </p>
             </div>
         </div>
     </footer>
-        </div>
-    </section>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -2991,7 +2794,7 @@
                 const typingText = document.getElementById('typing-text');
                 if (!typingText) return;
                 
-                const text = "Sinh viên Đại Học Công Nghệ | ĐHQGHN";
+                const text = "Sinh viên Trường Đại học Công Nghệ - ĐHQGHN | Gia sư Toán";
                 let i = 0;
                 
                 function typeWriter() {
